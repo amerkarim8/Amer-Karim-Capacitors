@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-capacitors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitors by Amer Karim: capacitance, charge, stored energy, the parallel plate formula, series and parallel combinations and the RC time constant",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

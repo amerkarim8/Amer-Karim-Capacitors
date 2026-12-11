@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Capacitors</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Capacitors</h1>
+  <p>السعة والشحنة والطاقة المخزونة، والمكثف ذو اللوحين، والتوصيل على التوالي والتوازي، وثابت الزمن</p>
+</header>
+<main>
+<section>
+  <h2>1) السعة والشحنة والطاقة</h2>
+  <div class="grid">
+    <div><label for="q1">الشحنة (µC)</label><input id="q1" value="50"></div>
+    <div><label for="v1">فرق الجهد (V)</label><input id="v1" value="10"></div>
+    <div><label for="c1">السعة (µF) للطاقة</label><input id="c1" value="5"></div>
+  </div>
+  <p class="hint">C = Q ÷ V، و Q = C V، والطاقة W = ½ C V².</p>
+  <p style="margin-top:12px"><button onclick="runBasic()">احسب</button></p>
+  <div id="bout"></div>
+</section>
+
+<section>
+  <h2>2) المكثف ذو اللوحين</h2>
+  <div class="grid">
+    <div><label for="ar">مساحة اللوح (cm²)</label><input id="ar" value="100"></div>
+    <div><label for="gp">المسافة بين اللوحين (mm)</label><input id="gp" value="1"></div>
+    <div><label for="er">السماحية النسبية</label><input id="er" value="1"></div>
+  </div>
+  <p class="hint">C = ε₀ εr A ÷ d، و ε₀ = 8.854 × 10⁻¹² F/m.</p>
+  <p style="margin-top:12px"><button onclick="runPlate()">احسب</button></p>
+  <div id="pout"></div>
+</section>
+
+<section>
+  <h2>3) التوالي والتوازي</h2>
+  <div class="grid">
+    <div><label for="cs">السعات مفصولة بفاصلة (µF)</label><input id="cs" value="2,2"></div>
+  </div>
+  <p class="hint">على التوالي: 1/C = 1/C₁ + 1/C₂، وعلى التوازي: C = C₁ + C₂.</p>
+  <p style="margin-top:12px"><button onclick="runCombo()">احسب</button></p>
+  <div id="kout"></div>
+</section>
+
+<section>
+  <h2>4) الشحن عبر مقاومة</h2>
+  <div class="grid">
+    <div><label for="rr">المقاومة (kΩ)</label><input id="rr" value="10"></div>
+    <div><label for="cf">السعة (µF)</label><input id="cf" value="100"></div>
+    <div><label for="vf">فرق الجهد (V)</label><input id="vf" value="10"></div>
+    <div><label for="tm">الزمن (s)</label><input id="tm" value="1"></div>
+  </div>
+  <p class="hint">ثابت الزمن τ = R C، والشحنة بعد زمن Q = C V (1 − e^(−t/τ)).</p>
+  <p style="margin-top:12px"><button onclick="runCharge()">احسب</button></p>
+  <div id="cout"></div>
+</section>
+<footer>Amer Karim · المكثفات · المقاومة بالكيلو أوم والسعة بالميكروفاراد</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function row(t, v) { return '<tr><th>' + t + '</th><td class="num">' + v + '</td></tr>'; }
+function show(id, rows) { document.getElementById(id).innerHTML = '<table>' + rows.join('') + '</table>'; }
+function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">' + e.message + '</p>'; }
+function num(x, d) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: d === undefined ? 6 : d }); }
+function v(id) { return document.getElementById(id).value; }
+function exp(x) { return Number(x).toExponential(4); }
+
+function runBasic() {
+  try {
+    show('bout', [
+      row('السعة من الشحنة والجهد (F)', exp(Capacitors.capacitance(v('q1'), v('v1')))),
+      row('الشحنة من السعة (µC)', num(Capacitors.charge(v('c1'), v('v1')))),
+      row('الطاقة المخزونة (J)', exp(Capacitors.energyStored(v('c1'), v('v1'))))
+    ]);
+  } catch (e) { fail('bout', e); }
+}
+
+function runPlate() {
+  try {
+    var c = Capacitors.parallelPlate(v('ar'), v('gp'), v('er'));
+    show('pout', [
+      row('السعة (F)', exp(c)),
+      row('السعة (pF)', num(c * 1e12, 2))
+    ]);
+  } catch (e) { fail('pout', e); }
+}
+
+function runCombo() {
+  try {
+    var parts = String(v('cs')).split(',').map(function (x) { return x.trim(); }).filter(function (x) { return x !== ''; });
+    show('kout', [
+      row('على التوالي (µF)', num(Capacitors.series(parts))),
+      row('على التوازي (µF)', num(Capacitors.parallel(parts)))
+    ]);
+  } catch (e) { fail('kout', e); }
+}
+
+function runCharge() {
+  try {
+    show('cout', [
+      row('ثابت الزمن τ (s)', num(Capacitors.timeConstant(v('rr'), v('cf')))),
+      row('عدد ثوابت الزمن اللي عدت', num(Capacitors.timeConstantsElapsed(v('tm'), v('rr'), v('cf')))),
+      row('الشحنة بعد الزمن (µC)', num(Capacitors.chargeAfter(v('tm'), v('rr'), v('cf'), v('vf')))),
+      row('الشحنة الكاملة (µC)', num(Capacitors.charge(v('cf'), v('vf'))))
+    ]);
+  } catch (e) { fail('cout', e); }
+}
+</script>
+</html>
