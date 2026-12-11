@@ -12,6 +12,7 @@ header h1{margin:0;font-size:1.25rem}
 header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
 main{max-width:920px;margin:0 auto;padding:18px}
 section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+section.lead{border-color:var(--accent)}
 h2{margin:0 0 10px;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
@@ -22,58 +23,63 @@ table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
 th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
 td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
 .err{color:var(--warn);font-weight:600}
+.note{background:#f0f7fb;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:.9rem}
 footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+footer a{color:var(--accent)}
 </style>
 <header>
   <h1>Amer Karim — Capacitors</h1>
-  <p>السعة والشحنة والطاقة المخزونة، والمكثف ذو اللوحين، والتوصيل على التوالي والتوازي، وثابت الزمن</p>
+  <p>المكثف ذو اللوحين، وثابت الزمن، ومنحنى الشحن عبر مقاومة</p>
 </header>
 <main>
-<section>
-  <h2>1) السعة والشحنة والطاقة</h2>
-  <div class="grid">
-    <div><label for="q1">الشحنة (µC)</label><input id="q1" value="50"></div>
-    <div><label for="v1">فرق الجهد (V)</label><input id="v1" value="10"></div>
-    <div><label for="c1">السعة (µF) للطاقة</label><input id="c1" value="5"></div>
-  </div>
-  <p class="hint">C = Q ÷ V، و Q = C V، والطاقة W = ½ C V².</p>
-  <p style="margin-top:12px"><button onclick="runBasic()">احسب</button></p>
-  <div id="bout"></div>
-</section>
-
-<section>
-  <h2>2) المكثف ذو اللوحين</h2>
+<section class="lead">
+  <h2>1) المكثف ذو اللوحين</h2>
   <div class="grid">
     <div><label for="ar">مساحة اللوح (cm²)</label><input id="ar" value="100"></div>
     <div><label for="gp">المسافة بين اللوحين (mm)</label><input id="gp" value="1"></div>
     <div><label for="er">السماحية النسبية</label><input id="er" value="1"></div>
   </div>
-  <p class="hint">C = ε₀ εr A ÷ d، و ε₀ = 8.854 × 10⁻¹² F/m.</p>
+  <p class="hint">C = ε₀ εr A ÷ d، و ε₀ = 8.854 × 10⁻¹² F/m. مضاعفة المساحة بتضاعف السعة، ومضاعفة المسافة بتقسمها على اتنين.</p>
   <p style="margin-top:12px"><button onclick="runPlate()">احسب</button></p>
   <div id="pout"></div>
 </section>
 
-<section>
-  <h2>3) التوالي والتوازي</h2>
-  <div class="grid">
-    <div><label for="cs">السعات مفصولة بفاصلة (µF)</label><input id="cs" value="2,2"></div>
-  </div>
-  <p class="hint">على التوالي: 1/C = 1/C₁ + 1/C₂، وعلى التوازي: C = C₁ + C₂.</p>
-  <p style="margin-top:12px"><button onclick="runCombo()">احسب</button></p>
-  <div id="kout"></div>
-</section>
-
-<section>
-  <h2>4) الشحن عبر مقاومة</h2>
+<section class="lead">
+  <h2>2) ثابت الزمن τ = R C</h2>
   <div class="grid">
     <div><label for="rr">المقاومة (kΩ)</label><input id="rr" value="10"></div>
     <div><label for="cf">السعة (µF)</label><input id="cf" value="100"></div>
     <div><label for="vf">فرق الجهد (V)</label><input id="vf" value="10"></div>
-    <div><label for="tm">الزمن (s)</label><input id="tm" value="1"></div>
   </div>
-  <p class="hint">ثابت الزمن τ = R C، والشحنة بعد زمن Q = C V (1 − e^(−t/τ)).</p>
-  <p style="margin-top:12px"><button onclick="runCharge()">احسب</button></p>
+  <p class="hint">المقاومة بالكيلو أوم والسعة بالميكروفاراد، والضرب فيهم بيدي الزمن بالثواني على طول.</p>
+  <p style="margin-top:12px"><button onclick="runTau()">احسب</button></p>
+  <div id="tout"></div>
+</section>
+
+<section class="lead">
+  <h2>3) منحنى الشحن</h2>
+  <div class="grid">
+    <div><label for="rr2">المقاومة (kΩ)</label><input id="rr2" value="10"></div>
+    <div><label for="cf2">السعة (µF)</label><input id="cf2" value="100"></div>
+    <div><label for="vf2">فرق الجهد (V)</label><input id="vf2" value="10"></div>
+    <div><label for="tm">الزمن المطلوب (s)</label><input id="tm" value="1"></div>
+  </div>
+  <p class="hint">Q = C V (1 − e^(−t/τ)). بعد τ واحدة بيبقى حوالي 63% من الشحنة، وبعد خمسة حوالي 99%.</p>
+  <p style="margin-top:12px"><button onclick="runCurve()">احسب</button></p>
   <div id="cout"></div>
+</section>
+
+<section>
+  <h2>4) ملخص سريع: السعة والشحنة والطاقة</h2>
+  <div class="grid">
+    <div><label for="q1">الشحنة (µC)</label><input id="q1" value="50"></div>
+    <div><label for="v1">فرق الجهد (V)</label><input id="v1" value="10"></div>
+    <div><label for="cs">السعات مفصولة بفاصلة (µF)</label><input id="cs" value="2,2"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runRecap()">احسب</button></p>
+  <div id="rout"></div>
+  <div class="note">الشرح الكامل للسعة والشحنة والطاقة وتوصيل المكثفات على التوالي والتوازي موجود على
+    <a href="https://amerkarim996.github.io/Amer-Karim-Electricity-Calculator/">Amer-Karim-Electricity-Calculator</a>.</div>
 </section>
 <footer>Amer Karim · المكثفات · المقاومة بالكيلو أوم والسعة بالميكروفاراد</footer>
 </main>
@@ -83,48 +89,54 @@ function row(t, v) { return '<tr><th>' + t + '</th><td class="num">' + v + '</td
 function show(id, rows) { document.getElementById(id).innerHTML = '<table>' + rows.join('') + '</table>'; }
 function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">' + e.message + '</p>'; }
 function num(x, d) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: d === undefined ? 6 : d }); }
-function v(id) { return document.getElementById(id).value; }
 function exp(x) { return Number(x).toExponential(4); }
-
-function runBasic() {
-  try {
-    show('bout', [
-      row('السعة من الشحنة والجهد (F)', exp(Capacitors.capacitance(v('q1'), v('v1')))),
-      row('الشحنة من السعة (µC)', num(Capacitors.charge(v('c1'), v('v1')))),
-      row('الطاقة المخزونة (J)', exp(Capacitors.energyStored(v('c1'), v('v1'))))
-    ]);
-  } catch (e) { fail('bout', e); }
-}
+function v(id) { return document.getElementById(id).value; }
 
 function runPlate() {
   try {
     var c = Capacitors.parallelPlate(v('ar'), v('gp'), v('er'));
     show('pout', [
       row('السعة (F)', exp(c)),
-      row('السعة (pF)', num(c * 1e12, 2))
+      row('السعة (pF)', num(c * 1e12, 2)),
+      row('لو المسافة اتضاعفت (F)', exp(Capacitors.parallelPlate(v('ar'), Number(v('gp')) * 2, v('er'))))
     ]);
   } catch (e) { fail('pout', e); }
 }
 
-function runCombo() {
+function runTau() {
+  try {
+    var tau = Capacitors.timeConstant(v('rr'), v('cf'));
+    show('tout', [
+      row('ثابت الزمن τ (s)', num(tau)),
+      row('الشحنة الكاملة (µC)', num(Capacitors.charge(v('cf'), v('vf'))))
+    ]);
+  } catch (e) { fail('tout', e); }
+}
+
+function runCurve() {
+  try {
+    var full = Capacitors.charge(v('cf'), v('vf'));
+    var tau = Capacitors.timeConstant(v('rr'), v('cf'));
+    var rows = [];
+    for (var k = 1; k <= 5; k++) {
+      var q = Capacitors.chargeAfter(tau * k, v('rr'), v('cf'), v('vf'));
+      rows.push('<tr><td>بعد ' + k + ' τ (' + num(tau * k) + ' s)</td><td class="num">' + num(q) + '</td><td class="num">' + num(q / full * 100, 1) + '%</td></tr>');
+    }
+    document.getElementById('cout').innerHTML = '<table><tr><th>الزمن</th><th>الشحنة (µC)</th><th>النسبة</th></tr>' + rows.join('') + '</table>' +
+      '<div class="note">الشحنة عند الزمن المطلوب ' + num(Capacitors.chargeAfter(v('tm'), v('rr'), v('cf'), v('vf'))) + ' µC، والشحنة الكاملة ' + num(full) + ' µC.</div>';
+  } catch (e) { fail('cout', e); }
+}
+
+function runRecap() {
   try {
     var parts = String(v('cs')).split(',').map(function (x) { return x.trim(); }).filter(function (x) { return x !== ''; });
-    show('kout', [
+    show('rout', [
+      row('السعة من الشحنة والجهد (F)', exp(Capacitors.capacitance(v('q1'), v('v1')))),
+      row('الطاقة لسعة 5 µF عند نفس الجهد (J)', exp(Capacitors.energyStored(5, v('v1')))),
       row('على التوالي (µF)', num(Capacitors.series(parts))),
       row('على التوازي (µF)', num(Capacitors.parallel(parts)))
     ]);
-  } catch (e) { fail('kout', e); }
-}
-
-function runCharge() {
-  try {
-    show('cout', [
-      row('ثابت الزمن τ (s)', num(Capacitors.timeConstant(v('rr'), v('cf')))),
-      row('عدد ثوابت الزمن اللي عدت', num(Capacitors.timeConstantsElapsed(v('tm'), v('rr'), v('cf')))),
-      row('الشحنة بعد الزمن (µC)', num(Capacitors.chargeAfter(v('tm'), v('rr'), v('cf'), v('vf')))),
-      row('الشحنة الكاملة (µC)', num(Capacitors.charge(v('cf'), v('vf'))))
-    ]);
-  } catch (e) { fail('cout', e); }
+  } catch (e) { fail('rout', e); }
 }
 </script>
 </html>

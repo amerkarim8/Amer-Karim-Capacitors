@@ -1,24 +1,27 @@
 # Amer Karim - Capacitors
 
-The capacitors part of the Thanawiya physics course as a working page: the capacitance from a charge and
-a voltage, the charge a capacitor holds, the energy stored in it, the parallel plate formula, capacitors
-in series and in parallel, and charging through a resistor with the time constant.
+The capacitor work that the basics do not cover, as a working page: the parallel plate formula, the time
+constant of a capacitor charging through a resistor, and the charging curve with the charge after each
+time constant. The plain capacitance, charge, energy and series and parallel formulas are kept as a short
+recap, because they have a fuller page of their own.
 
 Every number on the page comes from `lib.js`, the same file the test suite runs, so the page and the
 tests cannot drift apart.
 
 ## What it does
 
-- **The basics**: `C = Q/V`, `Q = C V` and `W = 1/2 C V^2`, with the charge in microcoulombs, the
-  capacitance in microfarads and the energy in joules.
-- **The parallel plate capacitor**: `C = epsilon0 epsilonR A / d` with the area in square centimetres
-  and the gap in millimetres, so a hundred square centimetres a millimetre apart in air gives 88.54 pF
-  and doubling the relative permittivity doubles it.
-- **Series and parallel**: `1/C = 1/C1 + 1/C2 + ...` and `C = C1 + C2 + ...`, for any number of them.
-- **Charging through a resistor**: the time constant `tau = R C` with the resistance in kilo-ohms and the
-  capacitance in microfarads, the charge after a time `C V (1 - e^(-t/tau))`, and how many time constants
-  have gone by, which is the number that says how far the charging has got: one reaches about 63 per
-  cent and five is nearly full.
+- **The parallel plate capacitor**: `C = epsilon0 epsilonR A / d` with the area in square centimetres and
+  the gap in millimetres, so a hundred square centimetres a millimetre apart in air gives 88.54 pF, and
+  the page shows what doubling the gap does to it.
+- **The time constant**: `tau = R C` with the resistance in kilo-ohms and the capacitance in
+  microfarads, which multiplies straight out to seconds.
+- **The charging curve**: the charge after one, two, three, four and five time constants as a table with
+  the percentage beside each, so 63 per cent at one and nearly all of it at five is visible rather than
+  asserted, plus the charge at any time you ask for.
+- **A short recap** of the capacitance, the energy stored and the series and parallel combinations, with a
+  link to
+  [Amer-Karim-Electricity-Calculator](https://amerkarim996.github.io/Amer-Karim-Electricity-Calculator/)
+  for the fuller treatment of those.
 - **Digits kept whatever the size**: numbers are rounded to ten significant figures rather than to a
   fixed number of decimal places, so a capacitance of 8.854e-11 F keeps its digits instead of rounding to
   8.9e-11.
